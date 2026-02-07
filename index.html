@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Akshay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;font-family:Georgia,serif;background:black}
+
+/* ================= COMMON ================= */
+.page{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* ================= PAGE 1 ================= */
+#page1{
+    background:black;
+    transition:background 0.6s ease;
+}
+
+#text{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+    font-size:32px;
+    font-weight:bold;
+    color:#4a1f2d;
+}
+
+.letter{
+    opacity:0;
+    animation:flyIn 0.5s ease forwards;
+}
+
+@keyframes flyIn{
+    from{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+    to{transform:translate(0,0) rotate(0);opacity:1}
+}
+
+button{
+    margin-top:36px;
+    padding:14px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#continueBtn{
+    background:#4a1f2d;
+    color:#f6d7df;
+    opacity:0;
+    transition:0.5s;
+}
+
+/* ================= PAGE 2 ================= */
+#page2{
+    display:none;
+    background:linear-gradient(180deg,#3a0018,#7a1f44,#2a0012);
+    color:#ffe6ef;
+    text-align:center;
+}
+
+#page2 h1{
+    font-size:26px;
+    margin-bottom:30px;
+}
+
+.choice{
+    display:flex;
+    gap:30px;
+    position:relative;
+}
+
+#yes{
+    background:#ff4f9a;
+    color:white;
+}
+
+#no{
+    background:#7a3a55;
+    color:white;
+}
+
+/* ================= PAGE 3 ================= */
+#page3{
+    display:none;
+    background:linear-gradient(180deg,#3a0018,#7a1f44,#2a0012);
+    color:#ffe6ef;
+    text-align:center;
+    padding:24px;
+}
+
+/* stars */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:rgba(255,220,235,0.9);
+    border-radius:50%;
+    opacity:0.7;
+    animation:twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.3}
+    50%{opacity:1}
+}
+
+#letter{
+    position:relative;
+    z-index:2;
+    max-width:360px;
+    line-height:1.7;
+    animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+    #text{font-size:26px}
+    #page2 h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <div id="text"></div>
+    <button id="continueBtn" onclick="goPage2()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h1>Do you want to read your birthday wish by khyati?💌</h1>
+    <div class="choice">
+        <button id="yes" onclick="goPage3()">Yes</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div id="letter">
+        <h2>For Akshay 💗</h2>
+        <p>
+            Happy Birthday to my favorite person and my absolute best friend. No matter where life takes us or how far we travel, you are my home. Thank you for being the person I can always come back to. I love you more than words can say stay happy, stay wonderful, and know that I’m always in your corner.
+​ Just wanted to remind you how much I love you (it’s a lot). You’re my rock and my safe place all rolled into one. I hope your day is as amazing as you are. Keep being your strong, incredible self!
+
+You are my real-life superhero: Happy Birthday! You are the strongest person I know, not just on the outside, but in your heart too. I love you so much and I just want to see you happy today and every day. You’re my everything!
+        </p>
+    </div>
+</div>
+
+<script>
+/* PAGE 1 TEXT */
+const msg="HAPPY BIRTHDAY AKSHAY";
+const textDiv=document.getElementById("text");
+
+setTimeout(()=>{
+    page1.style.background="#f2b3c2";
+    let d=1500/msg.length;
+    [...msg].forEach((c,i)=>{
+        let s=document.createElement("span");
+        s.className="letter";
+        s.innerHTML=c===" "?"&nbsp;":c;
+        s.style.setProperty("--x",`${Math.random()*400-200}px`);
+        s.style.setProperty("--y",`${Math.random()*300-150}px`);
+        s.style.setProperty("--r",`${Math.random()*40-20}deg`);
+        s.style.animationDelay=`${i*d}ms`;
+        textDiv.appendChild(s);
+    });
+    setTimeout(()=>continueBtn.style.opacity=1,1800);
+},1000);
+
+/* PAGE SWITCHES */
+function goPage2(){
+    page1.style.display="none";
+    page2.style.display="flex";
+}
+
+function goPage3(){
+    page2.style.display="none";
+    page3.style.display="flex";
+}
+
+/* NO BUTTON – SAFE MOVE (NEVER DISAPPEARS) */
+const noBtn=document.getElementById("no");
+let activated=false;
+
+noBtn.addEventListener("click",()=>{
+    if(!activated){
+        const rect=noBtn.getBoundingClientRect();
+        noBtn.style.position="fixed";
+        noBtn.style.left=rect.left+"px";
+        noBtn.style.top=rect.top+"px";
+        activated=true;
+    }
+
+    const padding=20;
+    const maxX=window.innerWidth-noBtn.offsetWidth-padding;
+    const maxY=window.innerHeight-noBtn.offsetHeight-padding;
+
+    const x=Math.random()*(maxX-padding)+padding;
+    const y=Math.random()*(maxY-padding)+padding;
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+/* STARS */
+for(let i=0;i<60;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*4+"s";
+    page3.appendChild(star);
+}
+</script>
+
+</body>
+</html>
